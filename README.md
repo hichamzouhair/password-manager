@@ -1,110 +1,144 @@
-# Password Manager
+# Gestionnaire de mots de passe
 
-Un gestionnaire de mots de passe en Java, développé comme projet personnel dans le cadre de l'apprentissage de la cybersécurité, de la cryptographie appliquée et du développement logiciel.
+L'application permet de gérer des identifiants dans un coffre-fort local, protégé par un mot de passe maître. Elle met en pratique plusieurs notions de programmation orientée objet, de conception logicielle, de chiffrement et de tests automatisés.
 
-**Version :** V1.0 — Version pédagogique et expérimentale.
-
-## Présentation
-
-Password Manager est une application Java en ligne de commande permettant de gérer des identifiants dans un coffre-fort local.
-
-Le projet met en pratique la programmation orientée objet, l'architecture logicielle modulaire, la persistance des données et différents mécanismes cryptographiques.
+Ce projet constitue une démarche d'apprentissage et d'expérimentation. Il ne s'agit pas d'un produit destiné à une utilisation en production.
 
 ## Fonctionnalités
 
 - Création et ouverture d'un coffre-fort.
 - Protection par mot de passe maître.
-- Chiffrement AES-256-GCM.
-- Dérivation de clés avec PBKDF2-HMAC-SHA256.
+- Ajout et gestion d'identifiants.
+- Consultation, recherche et suppression d'entrées.
 - Génération de mots de passe aléatoires.
-- Ajout, affichage, recherche et suppression d'identifiants.
 - Verrouillage du coffre-fort.
-- Stockage local au format JSON chiffré.
-- Tests automatisés avec JUnit 5.
+- Stockage local des données au format JSON chiffré.
+- Tests automatisés des principales fonctionnalités.
 
-## Technologies utilisées
+## Technologies et mécanismes utilisés
 
-| Technologie | Utilisation |
-|---|---|
-| Java 25 | Langage de programmation |
-| Apache Maven | Gestion du projet et des dépendances |
-| JUnit 5 | Tests automatisés |
-| Jackson | Sérialisation JSON |
-| AES-256-GCM | Chiffrement authentifié |
-| PBKDF2-HMAC-SHA256 | Dérivation de clés |
-| Git et GitHub | Gestion de versions |
+| Technologie        | Utilisation                           |
+| ------------------ | ------------------------------------- |
+| Java 25            | Développement de l'application        |
+| Apache Maven       | Gestion du projet et des dépendances |
+| JUnit 5            | Tests automatisés                    |
+| Jackson            | Sérialisation et désérialisation JSON |
+| AES-256-GCM        | Chiffrement authentifié               |
+| PBKDF2-HMAC-SHA256 | Dérivation de clés cryptographiques   |
 
-## Architecture
+## Architecture du projet
 
-```text
-src/
-├── main/
-│   └── java/
-│       └── com/hichamzouhair/passwordmanager/
-│           ├── Main.java
-│           ├── exception/
-│           ├── model/
-│           ├── repository/
-│           ├── security/
-│           ├── service/
-│           └── ui/
-└── test/
-    └── java/
-        └── com/hichamzouhair/passwordmanager/
-            ├── model/
-            ├── repository/
-            ├── security/
-            └── service/
-```
-
-### Responsabilités des packages
+Le projet adopte une architecture organisée en plusieurs packages afin de séparer les responsabilités :
 
 - **model :** représentation des données et des entités.
 - **repository :** stockage et persistance du coffre-fort.
-- **security :** chiffrement, dérivation de clés et génération de mots de passe.
+- **security :** mécanismes cryptographiques et génération de mots de passe.
 - **service :** logique métier et gestion du coffre-fort.
-- **exception :** exceptions personnalisées.
+- **exception :** gestion des exceptions personnalisées.
 - **ui :** interface utilisateur en ligne de commande.
 
-## Prérequis
+## Structure du projet
+
+```text
+password-manager/
+│
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/hichamzouhair/passwordmanager/
+│   │           ├── Main.java
+│   │           │
+│   │           ├── exception/
+│   │           │   ├── EncryptionException.java
+│   │           │   ├── InvalidMasterPasswordException.java
+│   │           │   ├── VaultException.java
+│   │           │   ├── VaultNotFoundException.java
+│   │           │   └── WeakPasswordException.java
+│   │           │
+│   │           ├── model/
+│   │           │   ├── PasswordEntry.java
+│   │           │   ├── Vault.java
+│   │           │   └── VaultMetadata.java
+│   │           │
+│   │           ├── repository/
+│   │           │   ├── FileVaultRepository.java
+│   │           │   ├── VaultRepository.java
+│   │           │   └── VaultSerializer.java
+│   │           │
+│   │           ├── security/
+│   │           │   ├── EncryptionService.java
+│   │           │   ├── KeyDerivationService.java
+│   │           │   ├── PasswordGenerator.java
+│   │           │   └── SecureRandomProvider.java
+│   │           │
+│   │           ├── service/
+│   │           │   ├── MasterPasswordService.java
+│   │           │   ├── PasswordService.java
+│   │           │   └── VaultService.java
+│   │           │
+│   │           └── ui/
+│   │               ├── ConsoleUI.java
+│   │               ├── InputHandler.java
+│   │               └── MenuController.java
+│   │
+│   └── test/
+│       └── java/
+│           └── com/hichamzouhair/passwordmanager/
+│               ├── model/
+│               │   ├── PasswordEntryTest.java
+│               │   ├── VaultMetadataTest.java
+│               │   └── VaultTest.java
+│               │
+│               ├── repository/
+│               │   ├── FileVaultRepositoryTest.java
+│               │   └── VaultSerializerTest.java
+│               │
+│               ├── security/
+│               │   ├── EncryptionServiceTest.java
+│               │   ├── KeyDerivationServiceTest.java
+│               │   ├── PasswordGeneratorTest.java
+│               │   └── SecureRandomProviderTest.java
+│               │
+│               └── service/
+│                   ├── MasterPasswordServiceTest.java
+│                   ├── PasswordServiceTest.java
+│                   └── VaultServiceTest.java
+│
+├── .gitignore
+├── pom.xml
+└── README.md
+```
+
+## Installation et exécution
+
+### Prérequis
 
 - JDK 25 ou version compatible.
 - Apache Maven 3.9 ou version ultérieure.
-- Git (facultatif).
+- Git.
 
-## Installation
-
-Cloner le dépôt :
+### Cloner le dépôt
 
 ```bash
 git clone https://github.com/hichamzouhair/password-manager.git
 cd password-manager
 ```
 
-## Compilation et tests
-
-Exécuter les tests automatisés :
+### Compiler et exécuter les tests
 
 ```bash
 mvn clean verify
 ```
 
-## Exécution
+### Lancer l'application
 
-Ouvrir le projet dans un environnement de développement compatible avec Java, par exemple Visual Studio Code, puis exécuter la classe :
+Ouvrir le projet dans un environnement de développement compatible avec Java, puis exécuter la classe principale :
 
-```text
-src/main/java/com/hichamzouhair/passwordmanager/Main.java
-```
+`src/main/java/com/hichamzouhair/passwordmanager/Main.java`
 
-## Objectifs pédagogiques
+## Tests
 
-- Approfondir la programmation orientée objet en Java.
-- Comprendre le fonctionnement du chiffrement symétrique.
-- Étudier la dérivation et la gestion des clés cryptographiques.
-- Concevoir une architecture logicielle modulaire.
-- Mettre en œuvre la persistance des données.
-- Appliquer les bonnes pratiques de programmation et de tests.
+Le projet intègre 12 classes de tests automatisés avec JUnit 5, organisées selon les packages de l'application. Elles couvrent notamment les modèles, la persistance, les mécanismes cryptographiques et les services métier.
 
 ## Auteur
 
