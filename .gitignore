@@ -1,40 +1,43 @@
 
-# Fichiers générés par Maven
+# Maven
 target/
 
-# Fichiers compilés Java
+# Java
 *.class
 *.jar
 *.war
 *.ear
 
-# Visual Studio Code
+# IDEs
 .vscode/
-
-# IntelliJ IDEA
 .idea/
 *.iml
-
-# Eclipse
 .project
 .classpath
 .settings/
 
-# Fichiers du système d'exploitation
+# Operating system
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Fichiers journaux
+# Logs
 *.log
 
-# Fichiers de configuration sensibles
+# Sensitive configuration files
 .env
 .env.*
+!.env.example
+
+# Keystores and certificates
 *.keystore
 *.jks
 *.p12
+*.pfx
 
-# Données locales du coffre-fort
+# Local password vault files
 vault.dat
 vault.json
+*.vault
+test-vault.dat
+*.dat
