@@ -97,18 +97,6 @@ Ouvrir le projet dans un environnement de développement compatible avec Java, p
 src/main/java/com/hichamzouhair/passwordmanager/Main.java
 ```
 
-## Sécurité — Avertissement important
-
-**Cette V1 est exclusivement pédagogique et expérimentale. Elle ne doit pas être utilisée pour stocker de vrais mots de passe ou des informations confidentielles.**
-
-Bien que cette version implémente AES-256-GCM et PBKDF2-HMAC-SHA256, elle présente une vulnérabilité critique dans la gestion des clés :
-
-La valeur dérivée par PBKDF2 utilisée comme clé AES est également enregistrée dans l'en-tête du fichier coffre-fort. Une personne ayant accès au fichier peut donc récupérer directement la clé de chiffrement, sans connaître le mot de passe maître.
-
-Par conséquent, le chiffrement actuel ne garantit pas la confidentialité des données contre une personne ayant accès au fichier du coffre-fort.
-
-Cette version n'a pas fait l'objet d'un audit de sécurité indépendant. Une future version devra notamment corriger la séparation entre la clé de chiffrement et le vérificateur du mot de passe maître.
-
 ## Objectifs pédagogiques
 
 - Approfondir la programmation orientée objet en Java.
